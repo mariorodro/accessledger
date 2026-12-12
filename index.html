@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AccessLedger for GitHub — Early access, not built yet</title>
+  <meta name="description" content="Dated GitHub organization access snapshots, drift alerts and quarterly access review evidence packs. Early access, not built yet.">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='7' width='16' height='20' rx='2' fill='none' stroke='%233fb950' stroke-width='2'/%3E%3Cpath d='M8 13h8M8 17h6M8 21h8' stroke='%233fb950' stroke-width='1.6' stroke-linecap='round'/%3E%3Crect x='16' y='15' width='12' height='11' rx='2' fill='%230b0f14' stroke='%233fb950' stroke-width='2'/%3E%3Cpath d='M19 15v-2.2a3 3 0 0 1 6 0V15' fill='none' stroke='%233fb950' stroke-width='2'/%3E%3Ccircle cx='22' cy='20.2' r='1.2' fill='%233fb950'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script data-goatcounter="https://accessledger.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <p class="banner" role="note"><strong>Early access — not built yet. We're testing demand with GitHub org teams before building.</strong></p>
+  <header class="site-header">
+    <div class="wrap brand">
+      <span class="wordmark">AccessLedger</span>
+      <span class="brand-label">for GitHub</span>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">GITHUB ORG ACCESS REVIEW RECORDS</p>
+          <h1>Know who had access to your GitHub org last quarter. Prove it in one click.</h1>
+          <p class="lede">AccessLedger is planned to take dated, read-only snapshots of your GitHub organization's members, roles and outside collaborators, alert you when access changes, and produce a quarterly evidence pack for your access reviews.</p>
+          <p class="cta-row"><a class="cta" href="#pilot">Request Pilot Access</a></p>
+          <p class="fine">Free to join the pilot list. No payment collected today.</p>
+        </div>
+        <figure class="diff-figure">
+          <div class="diff">
+            <div class="diff-bar">
+              <p class="diff-title">acme-saas · org access snapshot</p>
+              <p class="badge">Evidence Pack Ready</p>
+            </div>
+            <p class="diff-meta">Snapshot: 2026-10-01 → 2026-12-01</p>
+            <div class="diff-scroll" tabindex="0">
+              <table class="diff-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Mark</th>
+                    <th scope="col">Member</th>
+                    <th scope="col">Before</th>
+                    <th scope="col">After</th>
+                    <th scope="col">Note</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row" class="mark mark-add">+</th>
+                    <td>contractor-jlee</td>
+                    <td>—</td>
+                    <td>write · api-prod</td>
+                    <td>outside collaborator added</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="mark mark-up">↑</th>
+                    <td>dev-maria</td>
+                    <td>write · api-prod</td>
+                    <td>admin · api-prod</td>
+                    <td>privilege increased</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="mark mark-sub">−</th>
+                    <td>ex-contractor-sam</td>
+                    <td>admin · infra</td>
+                    <td>removed</td>
+                    <td>access removed</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="mark mark-flag">!</th>
+                    <td>legacy-bot</td>
+                    <td>2FA n/a</td>
+                    <td>no review in 92 days</td>
+                    <td>flag for reviewer</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="diff-foot">Drift since last snapshot: 4 changes · Reviewer: pending</p>
+          </div>
+          <figcaption class="caption">Illustration of a planned snapshot diff. Sample data, not a real organization.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <h2>The audit question nobody wants to answer from memory</h2>
+        <p>Your auditor asks: who had admin or write access to the production repos last quarter, and who reviewed it?</p>
+        <p>GitHub shows you who has access <strong>today</strong>. It doesn't keep dated snapshots of who had access <strong>last quarter</strong>. So the week before the audit, teams pull manual exports, screenshot the People and repository access pages, and chase down stale access left behind by former contractors.</p>
+        <p>AccessLedger is planned to keep that history for you, dated and reviewable.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <h2>How AccessLedger will work</h2>
+        <p class="plan-note">Planned design. Nothing is running yet.</p>
+        <ol class="steps">
+          <li>
+            <h3>Scheduled snapshots</h3>
+            <p>A read-only GitHub App takes scheduled snapshots of your organization: members, roles, 2FA status, outside collaborators, installed apps and OAuth grants.</p>
+          </li>
+          <li>
+            <h3>Drift alerts</h3>
+            <p>When access changes since the last snapshot, like a new outside collaborator or someone moving up to admin, AccessLedger flags the drift and pings a named reviewer.</p>
+          </li>
+          <li>
+            <h3>Quarterly evidence pack</h3>
+            <p>One click produces a dated, auditor-ready CSV/PDF evidence pack with each review decision (keep, flag or revoke), the reviewer and the timestamp.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <h2>Planned pricing</h2>
+        <div class="price-panel">
+          <p class="price-flag">Planned pricing — no payment collected today</p>
+          <p class="price">$39 / org / month</p>
+          <p class="price-note">Flat price per GitHub organization.</p>
+          <ul class="includes">
+            <li>Scheduled, dated access snapshots</li>
+            <li>Drift alerts on privilege changes and outside collaborators</li>
+            <li>Quarterly CSV/PDF evidence pack with reviewer decisions</li>
+          </ul>
+          <p>Pilot teams get early access free while we test demand.</p>
+          <p class="cta-row"><a class="cta" href="#pilot">Request Pilot Access</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <h2>Questions</h2>
+        <div class="qa">
+          <h3>Is it built yet?</h3>
+          <p>No. AccessLedger is early access and not built yet. This page tests whether GitHub org teams want it before we build it. Joining the pilot list tells us you're interested; it doesn't commit you to anything.</p>
+        </div>
+        <div class="qa">
+          <h3>Will it charge me today?</h3>
+          <p>No. We don't collect any payment on this page or in the pilot form. The $39/org/month price is planned pricing only.</p>
+        </div>
+        <div class="qa">
+          <h3>What permissions would the GitHub App need?</h3>
+          <p>The plan is read-only access to organization and repository metadata: members, roles, teams, outside collaborators and installed apps. It would not need access to your code. We'll publish the exact permission list before any pilot install.</p>
+        </div>
+        <div class="qa">
+          <h3>Does this replace a SOC 2 auditor?</h3>
+          <p>No. AccessLedger is planned as operational evidence collection: dated records of who had access and who reviewed it. It is not an audit, a certification, or legal or compliance advice. Your auditor decides what evidence they accept.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="pilot">
+      <div class="wrap">
+        <h2 id="pilot-heading" tabindex="-1">Request pilot access</h2>
+        <p>Tell us about your GitHub org and what drives your access reviews. It takes about a minute.</p>
+        <div class="form-card">
+          <iframe id="pilot-form" data-tally-src="https://tally.so/embed/peL0Db?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="520" frameborder="0" title="AccessLedger pilot interest form"></iframe>
+        </div>
+        <p class="privacy">The form is hosted by Tally. We use your answers only to evaluate demand for AccessLedger and to follow up about the pilot. We won't sell your details.</p>
+        <p class="fallback">Form not loading? <a id="pilot-fallback" href="https://tally.so/r/peL0Db">Open the pilot form on Tally</a></p>
+        <script>
+(function () {
+  var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term'];
+  var incoming = new URLSearchParams(location.search), outgoing = new URLSearchParams(), queue = [];
+  keys.forEach(function (k) { var v = incoming.get(k); if (v) outgoing.set(k, v.slice(0, 200)); });
+  var qs = outgoing.toString();
+  var frame = document.getElementById('pilot-form'), fallback = document.getElementById('pilot-fallback');
+  if (frame) frame.setAttribute('data-tally-src', frame.getAttribute('data-tally-src') + (qs ? '&' + qs : ''));
+  if (fallback) fallback.href = 'https://tally.so/r/peL0Db' + (qs ? '?' + qs : '');
+  function track(path) {
+    var payload = { path: path, title: path, event: true };
+    if (window.goatcounter && typeof window.goatcounter.count === 'function') window.goatcounter.count(payload);
+    else queue.push(payload);
+  }
+  var flush = setInterval(function () {
+    if (!window.goatcounter || typeof window.goatcounter.count !== 'function') return;
+    while (queue.length) window.goatcounter.count(queue.shift()); clearInterval(flush);
+  }, 200);
+  document.addEventListener('click', function (e) {
+    var node = e.target, link = node && node.closest ? node.closest('a[href="#pilot"]') : null;
+    var heading = document.getElementById('pilot-heading');
+    if (!link) return;
+    e.preventDefault(); track('cta-pilot-click');
+    if (history.pushState) history.pushState(null, '', '#pilot');
+    if (heading) { heading.scrollIntoView(); heading.focus(); }
+  });
+  var pilot = document.getElementById('pilot');
+  if (pilot && 'IntersectionObserver' in window) {
+    var watcher = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+      track('form-view'); watcher.disconnect();
+    }, { threshold: 0.25 });
+    watcher.observe(pilot);
+  }
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://tally.so') return;
+    var data = e.data, text = typeof data === 'string' ? data : '';
+    if (data && typeof data === 'object') { try { text = JSON.stringify(data); } catch (err) { text = ''; } }
+    if (text.indexOf('Tally.FormSubmitted') !== -1) track('tally-submit');
+  });
+})();
+        </script>
+        <script async src="https://tally.so/widgets/embed.js"></script>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>AccessLedger is an independent early-access project and is not affiliated with or endorsed by GitHub. GitHub is a trademark of GitHub, Inc.</p>
+      <p>AccessLedger is planned as operational evidence collection, not legal, audit or compliance advice.</p>
+      <p>Visit counts use GoatCounter, which sets no cookies.</p>
+    </div>
+  </footer>
+</body>
+</html>
